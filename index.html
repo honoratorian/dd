@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeFlix - Assista Animes Online</title>
+    <style>
+        /* Reset e estilos gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0a0a1a;
+            color: #f0f0f0;
+            line-height: 1.6;
+        }
+        
+        a {
+            text-decoration: none;
+            color: #f0f0f0;
+        }
+        
+        /* Cabeçalho */
+        header {
+            background-color: rgba(10, 10, 26, 0.9);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 2px solid #ff0055;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff0055;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: #f0f0f0;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #ff0055;
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-box input {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 20px 0 0 20px;
+            outline: none;
+            background: #1a1a3a;
+            color: #f0f0f0;
+        }
+        
+        .search-box button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 0 20px 20px 0;
+            background: #ff0055;
+            color: white;
+            cursor: pointer;
+        }
+        
+        /* Conteúdo principal */
+        .main-content {
+            padding-top: 80px;
+        }
+        
+        /* Destaques */
+        .featured {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+        }
+        
+        .featured-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, #0a0a1a, transparent 70%), 
+                        url('https://via.placeholder.com/1200x500/1a1a3a/ffffff?text=Anime+Destaque') no-repeat center center/cover;
+            z-index: -1;
+        }
+        
+        .featured-content {
+            padding: 100px 5%;
+            max-width: 600px;
+        }
+        
+        .featured-title {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .featured-desc {
+            margin-bottom: 25px;
+            font-size: 16px;
+            color: #ccc;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #ff0055;
+            color: white;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #ff3377;
+        }
+        
+        /* Seções de animes */
+        .section-title {
+            padding: 20px 5%;
+            font-size: 24px;
+            border-left: 4px solid #ff0055;
+            margin: 30px 0 15px;
+        }
+        
+        .anime-list {
+            display: flex;
+            overflow-x: auto;
+            padding: 10px 5%;
+            gap: 20px;
+        }
+        
+        .anime-card {
+            min-width: 200px;
+            background: #1a1a3a;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .anime-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 0, 85, 0.3);
+        }
+        
+        .anime-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+        
+        .anime-info {
+            padding: 15px;
+        }
+        
+        .anime-title {
+            font-size: 16px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .anime-episode {
+            font-size: 14px;
+            color: #aaa;
+        }
+        
+        /* Categorias */
+        .categories {
+            padding: 20px 5%;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .category-item {
+            background: #1a1a3a;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            transition: background 0.3s;
+        }
+        
+        .category-item:hover {
+            background: #ff0055;
+        }
+        
+        /* Rodapé */
+        footer {
+            background: #070711;
+            padding: 30px 5%;
+            margin-top: 50px;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links a {
+            margin: 0 15px;
+            color: #aaa;
+        }
+        
+        .footer-links a:hover {
+            color: #ff0055;
+        }
+        
+        .copyright {
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Anime<span>Flix</span></div>
+        <nav>
+            <ul>
+                <li><a href="#">Início</a></li>
+                <li><a href="#">Animes</a></li>
+                <li><a href="#">Gêneros</a></li>
+                <li><a href="#">Filmes</a></li>
+                <li><a href="#">Lançamentos</a></li>
+            </ul>
+        </nav>
+        <div class="search-box">
+            <input type="text" placeholder="Buscar animes...">
+            <button>Buscar</button>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <section class="featured">
+            <div class="featured-bg"></div>
+            <div class="featured-content">
+                <h1 class="featured-title">Demon Slayer: Kimetsu no Yaiba</h1>
+                <p class="featured-desc">Tanjiro Kamado é um jovem que ganha a vida vendendo carvão até descobrir que sua família foi massacrada por um demônio. Ele decide se tornar um caçador de demônios para vingar sua família e curar sua irmã, que foi transformada em um demônio.</p>
+                <a href="#" class="btn">Assistir Agora</a>
+            </div>
+        </section>
+
+        <h2 class="section-title">Animes em Destaque</h2>
+        <div class="anime-list">
+            <div class="anime-card">
+                <img src="https://via.placeholder.com/200x280/1a1a3a/ffffff?text=Anime+1" alt="Anime 1">
+                <div class="anime-info">
+                    <h3 class="anime-title">One Piece</h3>
+                    <p class="anime-episode">Episódio 1054</p>
+                </div>
+            </div>
+            <div class="anime-card">
+                <img src="https://via.placeholder.com/200x280/1a1a3a/ffffff?text=Anime+2" alt="Anime 2">
+                <div class="anime-info">
+                    <h3 class="anime-title">Naruto Shippuden</h3>
+                    <p class="anime-episode">Episódio 500</p>
+                </div>
+            </div>
+            <div class="anime-card">
+                <img src="https://via.placeholder.com/200x280/1a1a3a/ffffff?text=Anime+3" alt="Anime 3">
+                <div class="anime-info">
+                    <h3 class="anime-title">Attack on Titan</h3>
+                    <p class="anime-episode">Episódio 87</p>
+                </div>
+            </div>
+            <div class="anime-card">
+                <img src="https://via.placeholder.com/200x280/1a1a3a/ffffff?text=Anime+4" alt="Anime 4">
+                <div class="anime-info">
+                    <h3 class="anime-title">My Hero Academia</h3>
+                    <p class="anime-episode">Episódio 113</p>
+                </div>
+            </div>
+            <div class="anime-card">
+                <img src="https://via.placeholder.com/200x280/1a1a3a/ffffff?text=Anime+5" alt="Anime 5">
+                <div class="anime-info">
+                    <h3 class="anime-title">Jujutsu Kaisen</h3>
+                    <p class="anime-episode">Episódio 24</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Lançamentos Recentes</h2>
+        <div class="anime-list">
+            <div class="anime-card">
+                <img src="https://via.placeholder.com/200x280/1a1a3a/ffffff?text=Novo+1" alt="Novo 1">
+                <div class="anime-info">
+                    <h3 class="anime-title">Spy x Family</h3>
+                    <p class="anime-episode">Episódio 12</p>
+                </div>
+            </div>
+            <div class="anime-card">
+                <img src="https://via.placeholder.com/200x280/1a1a3a/ffffff?text=Novo+2" alt="Novo 2">
+                <div class="anime-info">
+                    <h3 class="anime-title">Chainsaw Man</h3>
+                    <p class="anime-episode">Episódio 8</p>
+                </div>
+            </div>
+            <div class="anime-card">
+                <img src="https://via.placeholder.com/200x280/1a1a3a/ffffff?text=Novo+3" alt="Novo 3">
+                <div class="anime-info">
+                    <h3 class="anime-title">Blue Lock</h3>
+                    <p class="anime-episode">Episódio 10</p>
+                </div>
+            </div>
+            <div class="anime-card">
+                <img src="https://via.placeholder.com/200x280/1a1a3a/ffffff?text=Novo+4" alt="Novo 4">
+                <div class="anime-info">
+                    <h3 class="anime-title">Solo Leveling</h3>
+                    <p class="anime-episode">Episódio 5</p>
+                </div>
+            </div>
+            <div class="anime-card">
+                <img src="https://via.placeholder.com/200x280/1a1a3a/ffffff?text=Novo+5" alt="Novo 5">
+                <div class="anime-info">
+                    <h3 class="anime-title">Oshi no Ko</h3>
+                    <p class="anime-episode">Episódio 11</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Categorias</h2>
+        <div class="categories">
+            <div class="category-grid">
+                <a href="#" class="category-item">Ação</a>
+                <a href="#" class="category-item">Aventura</a>
+                <a href="#" class="category-item">Comédia</a>
+                <a href="#" class="category-item">Drama</a>
+                <a href="#" class="category-item">Fantasia</a>
+                <a href="#" class="category-item">Ficção Científica</a>
+                <a href="#" class="category-item">Romance</a>
+                <a href="#" class="category-item">Slice of Life</a>
+                <a href="#" class="category-item">Esportes</a>
+                <a href="#" class="category-item">Suspense</a>
+                <a href="#" class="category-item">Sobrenatural</a>
+                <a href="#" class="category-item">Horror</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#">Termos de Uso</a>
+            <a href="#">Política de Privacidade</a>
+            <a href="#">DMCA</a>
+            <a href="#">Contato</a>
+        </div>
+        <div class="copyright">
+            © 2023 AnimeFlix - Todos os direitos reservados
+        </div>
+    </footer>
+</body>
+</html>
